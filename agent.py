@@ -125,9 +125,15 @@ def tool_read_file(args):
     path = (args.get("path") or "").strip()
     if not path.startswith("/") or ".." in path:
         return "ERROR: absolute path required, no '..'"
-    for denied in ("~/.ssh", "/etc/shadow", "/etc/gshadow"):
-        if path == denied or path.startswith(denied + "/"):
-            return "ERROR: path not allowed"
+    # Deny credential material wherever it lives. A literal "~/.ssh"
+    # never matches an absolute path, so match on path components.
+    parts = [p for p in path.split("/") if p]
+    if (any(p in (".ssh", ".aws", ".gnupg") for p in parts)
+            or path in ("/etc/shadow", "/etc/gshadow")
+            or (parts and (parts[-1].startswith(".env")
+                           or parts[-1] in ("credentials", "id_rsa",
+                                            "id_ed25519")))):
+        return "ERROR: path not allowed"
     try:
         with open(path) as f:
             return f.read(4000)

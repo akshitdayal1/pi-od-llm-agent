@@ -1,0 +1,8 @@
+# Operator data — never commit
+memory/
+model.txt
+agent.log
+.env
+.env.*
+__pycache__/
+*.pyc
