@@ -3,7 +3,7 @@ import json, sys, time, urllib.request
 URL = "http://127.0.0.1:11434/api/chat"
 OUT = "/tmp/ab-results.txt"
 
-SYS = """You are pi-agent, a helper AI running locally on a Raspberry Pi 5 (hostname adrpi5).
+SYS = """You are pi-agent, a helper AI running locally on a Raspberry Pi 5.
 Solve the user's small local task using TOOLS. Think briefly, then act.
 
 Call exactly ONE tool per message, in this exact format:

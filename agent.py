@@ -42,7 +42,7 @@ def load_model_name():
 
 MODEL = load_model_name()
 
-PROMPT_HEAD = """You are pi-agent, a helper AI running locally on a Raspberry Pi 5 (hostname adrpi5).
+PROMPT_HEAD = """You are pi-agent, a helper AI running locally on a Raspberry Pi 5 (on a Raspberry Pi 5).
 Solve the user's small local task using TOOLS. Think briefly, then act.
 
 Call exactly ONE tool per message, in this exact format:
@@ -125,7 +125,7 @@ def tool_read_file(args):
     path = (args.get("path") or "").strip()
     if not path.startswith("/") or ".." in path:
         return "ERROR: absolute path required, no '..'"
-    for denied in ("/home/adrpi5/.ssh", "/etc/shadow", "/etc/gshadow"):
+    for denied in ("~/.ssh", "/etc/shadow", "/etc/gshadow"):
         if path == denied or path.startswith(denied + "/"):
             return "ERROR: path not allowed"
     try:
@@ -151,7 +151,7 @@ def tool_message_muse(args):
     log("escalate: " + text[:80])
     try:
         r = subprocess.run(["musegadget", "send-user-msg",
-                            "[pi-agent on adrpi5] " + text],
+                            "[pi-agent] " + text],
                            capture_output=True, text=True, timeout=30)
         return "Message sent to Muse." if r.returncode == 0 else "ERROR: " + r.stderr[:200]
     except Exception as e:
@@ -291,7 +291,7 @@ def run_agent(task):
 def push_result(task, result):
     text = "Task: %s | Result: %s" % (task[:200], result[:1500])
     try:
-        r = subprocess.run(["musegadget", "send-user-msg", "[pi-agent on adrpi5] " + text],
+        r = subprocess.run(["musegadget", "send-user-msg", "[pi-agent] " + text],
                            capture_output=True, text=True, timeout=30)
         log("pushed result (rc=%d) for task: %s" % (r.returncode, task[:60]))
     except Exception as e:

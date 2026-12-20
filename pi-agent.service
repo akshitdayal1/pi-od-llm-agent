@@ -5,13 +5,13 @@ Wants=ollama.service
 
 [Service]
 Type=simple
-User=adrpi5
-WorkingDirectory=/home/adrpi5/pi-agent
-ExecStart=/usr/bin/python3 /home/adrpi5/pi-agent/agent.py --serve
+User=pi
+WorkingDirectory=/home/pi/pi-agent
+ExecStart=/usr/bin/python3 /home/pi/pi-agent/agent.py --serve
 Restart=always
 RestartSec=10
 ProtectSystem=strict
-ReadWritePaths=/home/adrpi5/pi-agent
+ReadWritePaths=/home/pi/pi-agent
 PrivateTmp=true
 ProtectHome=read-only
 ProtectKernelTunables=true
