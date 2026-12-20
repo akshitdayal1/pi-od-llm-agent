@@ -1,0 +1,24 @@
+[Unit]
+Description=pi-agent local agent daemon (pi-claw)
+After=network.target ollama.service
+Wants=ollama.service
+
+[Service]
+Type=simple
+User=adrpi5
+WorkingDirectory=/home/adrpi5/pi-agent
+ExecStart=/usr/bin/python3 /home/adrpi5/pi-agent/agent.py --serve
+Restart=always
+RestartSec=10
+ProtectSystem=strict
+ReadWritePaths=/home/adrpi5/pi-agent
+PrivateTmp=true
+ProtectHome=read-only
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+ProtectKernelLogs=true
+LockPersonality=true
+
+[Install]
+WantedBy=multi-user.target
